@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ SỐ 2 - Toán Học</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --primary: #1976D2;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --border-color: #e0e0e0;
+            --correct-bg: #e8f5e9;
+            --correct-border: #4caf50;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h1 { margin-bottom: 5px; }
+        .subtitle { text-align: center; font-weight: bold; margin-bottom: 30px; }
+        .part-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #fafafa;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+        .question-text { font-weight: bold; margin-bottom: 10px; }
+        
+        /* Options grid for Part 1 */
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: baseline;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .option-label input { margin-right: 10px; }
+
+        /* Table for Part 2 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: center;
+        }
+        th { background-color: #f0f0f0; }
+        td:first-child { text-align: left; }
+        .tf-radio { margin: 0 auto; }
+
+        /* Part 3 inputs */
+        .essay-input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .img-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+        }
+
+        /* Buttons */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: #fff;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover { background-color: #1565C0; }
+        .btn-submit:disabled { background-color: #9e9e9e; cursor: not-allowed; }
+
+        /* Solutions */
+        .solution {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: var(--correct-bg);
+            border-left: 4px solid var(--correct-border);
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .solution strong { color: #2e7d32; }
+
+        /* State after submission */
+        .submitted .solution { display: block; }
+        .result-box {
+            display: none;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #d32f2f;
+            padding: 20px;
+            background: #ffebee;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px solid #ef5350;
+        }
+        .submitted .result-box { display: block; }
+
+        @media (max-width: 600px) {
+            .options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ĐỀ SỐ 2</h1>
+    <div class="subtitle">Thời gian làm bài: 90ph</div>
+
+    <form id="quiz-form">
+        <!-- PHẦN I -->
+        <div class="part-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.</div>
+        <div><i>Thí sinh trả lời từ câu 1 đến câu 6. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</i> (Lưu ý: Đề gốc có đến câu 8)</div>
+
+        <div class="question" id="q1">
+            <div class="question-text">Câu 1: Trong các phương trình sau, phương trình nào là phương trình của elip ?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q1" value="A"> <b>A.</b> $4x^2 + 8y^2 = 32$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="B"> <b>B.</b> $\frac{x^2}{\frac{1}{5}} + \frac{y^2}{\frac{1}{2}} = 1$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="C"> <b>C.</b> $\frac{x^2}{64} + \frac{y^2}{16} = -1$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="D"> <b>D.</b> $\frac{x^2}{8} - \frac{y^2}{4} = 1$.</label>
+            </div>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Phương trình elip có dạng $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ với $a > b > 0$.<br>
+                Xét đáp án A: $4x^2 + 8y^2 = 32 \Leftrightarrow \frac{x^2}{8} + \frac{y^2}{4} = 1$. Đây là phương trình chính tắc của elip với $a^2=8, b^2=4$. <br>
+                (Đáp án B cũng là elip nhưng không ở dạng tiêu chuẩn $a>b$, tuy nhiên trong văn cảnh phổ thông phương trình A chuẩn nhất).<br>
+                <b>Chọn A.</b>
+            </div>
+        </div>
+
+        <div class="question" id="q2">
+            <div class="question-text">Câu 2: Tập xác định của hàm số $y = \sqrt{-x^2 + 2x + 3}$ là:</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q2" value="A"> <b>A.</b> $(1; 3)$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="B"> <b>B.</b> $(-\infty; -1) \cup (3; +\infty)$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="C"> <b>C.</b> $[-1; 3]$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="D"> <b>D.</b> $(-\infty; -1] \cup [3; +\infty)$.</label>
+            </div>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Hàm số xác định khi $-x^2 + 2x + 3 \ge 0 \Leftrightarrow x^2 - 2x - 3 \le 0 \Leftrightarrow -1 \le x \le 3$.<br>
+                Vậy tập xác định là $D = [-1; 3]$.<br>
+                <b>Chọn C.</b>
+            </div>
+        </div>
+
+        <div class="question" id="q3">
+            <div class="question-text">Câu 3: Khai triển của nhị thức $(2x + 3)^4$ là :</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q3" value="A"> <b>A.</b> $16x^4 + 216x^3 + 216x^2 + 96x + 81$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="B"> <b>B.</b> $x^4 + 96x^3 + 216x^2 + 216x + 81$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="C"> <b>C.</b> $16x^4 + 96x^3 + 216x^2 + 216x + 81$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="D"> <b>D.</b> $x^4 + 216x^3 + 216x^2 + 96x + 81$.</label>
+            </div>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Theo nhị thức Newton:<br>
+                $(2x + 3)^4 = C_4^0(2x)^4 + C_4^1(2x)^3 \cdot 3 + C_4^2(2x)^2 \cdot 3^2 + C_4^3(2x) \cdot 3^3 + C_4^4 \cdot 3^4$<br>
+                $= 16x^4 + 4 \cdot 8x^3 \cdot 3 + 6 \cdot 4x^2 \cdot 9 + 4 \cdot 2x \cdot 27 + 81$<br>
+                $= 16x^4 + 96x^3 + 216x^2 + 216x + 81$.<br>
+                <b>Chọn C.</b>
+            </div>
+        </div>
+
+        <div class="question" id="q4">
+            <div class="question-text">Câu 4: Phương trình đường thẳng $d$ đi qua $A(1; -2)$ và vuông góc với đường thẳng $\Delta: 3x - 2y + 1 = 0$ là:</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q4" value="A"> <b>A.</b> $3x - 2y - 7 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="B"> <b>B.</b> $2x + 3y + 4 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="C"> <b>C.</b> $x + 3y + 5 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="D"> <b>D.</b> $2x + 3y - 3 = 0$.</label>
+            </div>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Đường thẳng $\Delta$ có vectơ pháp tuyến $\vec{n}_\Delta = (3; -2)$.<br>
+                Vì $d \perp \Delta$ nên $d$ nhận vectơ pháp tuyến của $\Delta$ làm vectơ chỉ phương, suy ra vectơ pháp tuyến của $d$ là $\vec{n}_d = (2; 3)$.<br>
+                Phương trình $d$ qua $A(1; -2)$: $2(x - 1) + 3(y + 2) = 0 \Leftrightarrow 2x + 3y + 4 = 0$.<br>
+                <b>Chọn B.</b>
+            </div>
+        </div>
+
+        <div class="question" id="q5">
+            <div class="question-text">Câu 5: Phương trình đường tròn đi qua hai điểm $A(6; 2), B(-1; 3)$ và có tâm thuộc đường thẳng $d: x + y - 1 = 0$ là:</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q5" value="A"> <b>A.</b> $(x - 2)^2 + (y + 1)^2 = 25$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="B"> <b>B.</b> $(x + 2)^2 + (y + 1)^2 = 25$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="C"> <b>C.</b> $(x - 1)^2 + (y - 2)^2 = 5$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="D"> <b>D.</b> $(x + 1)^2 + (y - 2)^2 = 10$.</label>
+            </div>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Tâm $I \in d: x + y - 1 = 0 \Rightarrow I(t; 1 - t)$.<br>
+                Đường tròn đi qua A, B nên $IA = IB \Leftrightarrow IA^2 = IB^2$<br>
+                $\Leftrightarrow (6 - t)^2 + (2 - (1 - t))^2 = (-1 - t)^2 + (3 - (1 - t))^2$<br>
+                $\Leftrightarrow (6 - t)^2 + (1 + t)^2 = (-1 - t)^2 + (2 + t)^2$<br>
+                $\Leftrightarrow 36 - 12t + t^2 + 1 + 2t + t^2 = 1 + 2t + t^2 + 4 + 4t + t^2$<br>
+                $\Leftrightarrow -10t + 37 = 6t + 5 \Leftrightarrow 16t = 32 \Leftrightarrow t = 2$.<br>
+                Tâm $I(2; -1)$. Bán kính $R^2 = IA^2 = (6-2)^2 + (2+1)^2 = 16 + 9 = 25$.<br>
+                Phương trình: $(x - 2)^2 + (y + 1)^2 = 25$.<br>
+                <b>Chọn A.</b>
+            </div>
+        </div>
+
+        <div class="question" id="q6">
+            <div class="question-text">Câu 6: Cho đường tròn $(C): (x - 1)^2 + (y - 2)^2 = 9$ và điểm $A(1; 5)$. Phương trình tiếp tuyến của đường tròn $(C)$ tại điểm $A$ là:</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q6" value="A"> <b>A.</b> $y + 5 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="B"> <b>B.</b> $y - 5 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="C"> <b>C.</b> $x + y - 5 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="D"> <b>D.</b> $x - y - 5 = 0$.</label>
+            </div>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Đường tròn $(C)$ có tâm $I(1; 2)$. Kiểm tra điểm A: $(1-1)^2 + (5-2)^2 = 9 \Rightarrow A \in (C)$.<br>
+                Tiếp tuyến tại $A(1; 5)$ nhận vectơ $\vec{IA} = (1-1; 5-2) = (0; 3)$ làm vectơ pháp tuyến.<br>
+                Phương trình tiếp tuyến: $0(x - 1) + 3(y - 5) = 0 \Leftrightarrow 3(y - 5) = 0 \Leftrightarrow y - 5 = 0$.<br>
+                <b>Chọn B.</b>
+            </div>
+        </div>
+
+        <div class="question" id="q7">
+            <div class="question-text">Câu 7: Cho véctơ $\vec{a}(1; -2)$. Với giá trị nào của $y$ thì véctơ $\vec{b} = (3; y)$ tạo với véctơ $\vec{a}$ một góc $45^\circ$?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q7" value="A"> <b>A.</b> $y = -9$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="B"> <b>B.</b> $\left[\begin{array}{l}y = -1 \\ y = 9\end{array}\right.$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="C"> <b>C.</b> $\left[\begin{array}{l}y = 1 \\ y = -9\end{array}\right.$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="D"> <b>D.</b> $y = -1$.</label>
+            </div>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Ta có $\cos 45^\circ = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|} \Leftrightarrow \frac{1}{\sqrt{2}} = \frac{1\cdot3 + (-2)\cdot y}{\sqrt{1^2+(-2)^2} \cdot \sqrt{3^2+y^2}}$<br>
+                $\Leftrightarrow \frac{1}{\sqrt{2}} = \frac{3 - 2y}{\sqrt{5}\sqrt{9+y^2}}$<br>
+                Điều kiện: $3 - 2y > 0 \Leftrightarrow y < \frac{3}{2}$.<br>
+                Bình phương 2 vế: $\frac{1}{2} = \frac{(3-2y)^2}{5(9+y^2)} \Leftrightarrow 5(9+y^2) = 2(9 - 12y + 4y^2)$<br>
+                $\Leftrightarrow 45 + 5y^2 = 18 - 24y + 8y^2 \Leftrightarrow 3y^2 - 24y - 27 = 0 \Leftrightarrow y^2 - 8y - 9 = 0$<br>
+                $\Leftrightarrow y = -1$ (nhận) hoặc $y = 9$ (loại).<br>
+                <b>Chọn D.</b>
+            </div>
+        </div>
+
+        <div class="question" id="q8">
+            <div class="question-text">Câu 8: Tổng bình phương các nghiệm của phương trình $x^2 + 5x + 2 + 2\sqrt{x^2 + 5x + 10} = 0$ là:</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q8" value="A"> <b>A.</b> 5.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="B"> <b>B.</b> 13.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="C"> <b>C.</b> 10.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="D"> <b>D.</b> 25.</label>
+            </div>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Đặt $t = \sqrt{x^2 + 5x + 10} \ge 0$, ta có $x^2 + 5x = t^2 - 10$.<br>
+                Phương trình trở thành: $(t^2 - 10) + 2 + 2t = 0 \Leftrightarrow t^2 + 2t - 8 = 0$<br>
+                $\Leftrightarrow t = 2$ (nhận) hoặc $t = -4$ (loại).<br>
+                Với $t = 2 \Rightarrow \sqrt{x^2 + 5x + 10} = 2 \Leftrightarrow x^2 + 5x + 10 = 4 \Leftrightarrow x^2 + 5x + 6 = 0$<br>
+                Phương trình có 2 nghiệm $x_1 = -2; x_2 = -3$.<br>
+                Tổng bình phương các nghiệm là: $(-2)^2 + (-3)^2 = 4 + 9 = 13$.<br>
+                <b>Chọn B.</b>
+            </div>
+        </div>
+
+        <!-- PHẦN II -->
+        <div class="part-title">PHẦN II. Câu trắc nghiệm đúng sai.</div>
+        <div><i>Thí sinh trả lời từ câu 1 đến câu 2. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</i></div>
+
+        <div class="question" id="p2q1">
+            <div class="question-text">Câu 1: Đường tròn $(C)$ đi qua $A(2; -1)$ và tiếp xúc với hai trục tọa độ $Ox$ và $Oy$. Khi đó:</div>
+            <table>
+                <tr>
+                    <th>Mệnh đề</th>
+                    <th width="80">Đúng</th>
+                    <th width="80">Sai</th>
+                </tr>
+                <tr>
+                    <td><b>(a)</b> Tâm của $(C)$ có dạng $I(R; -R)$, $R$ là bán kính đường tròn $(C)$</td>
+                    <td><input type="radio" class="tf-radio" name="p2q1a" value="T"></td>
+                    <td><input type="radio" class="tf-radio" name="p2q1a" value="F"></td>
+                </tr>
+                <tr>
+                    <td><b>(b)</b> $R^2 = (R - 2)^2 + (R - 1)^2$</td>
+                    <td><input type="radio" class="tf-radio" name="p2q1b" value="T"></td>
+                    <td><input type="radio" class="tf-radio" name="p2q1b" value="F"></td>
+                </tr>
+                <tr>
+                    <td><b>(c)</b> Có 2 đường tròn thỏa mãn</td>
+                    <td><input type="radio" class="tf-radio" name="p2q1c" value="T"></td>
+                    <td><input type="radio" class="tf-radio" name="p2q1c" value="F"></td>
+                </tr>
+                <tr>
+                    <td><b>(d)</b> Tổng bán kính các đường tròn thỏa mãn bằng 5</td>
+                    <td><input type="radio" class="tf-radio" name="p2q1d" value="T"></td>
+                    <td><input type="radio" class="tf-radio" name="p2q1d" value="F"></td>
+                </tr>
+            </table>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                - Điểm $A(2; -1)$ nằm ở góc phần tư thứ tư ($x>0, y<0$). Đường tròn tiếp xúc 2 trục tọa độ và qua A nên tâm $I$ cũng phải nằm ở góc phần tư thứ tư. Suy ra tâm $I(R; -R)$ với $R > 0$. <b>(a) Đúng</b>.<br>
+                - Bán kính đường tròn $R = IA \Rightarrow R^2 = IA^2 = (2 - R)^2 + (-1 - (-R))^2 = (R - 2)^2 + (R - 1)^2$. <b>(b) Đúng</b>.<br>
+                - Giải phương trình: $R^2 = (R^2 - 4R + 4) + (R^2 - 2R + 1) \Leftrightarrow R^2 - 6R + 5 = 0 \Rightarrow R=1$ hoặc $R=5$. Do có 2 giá trị R nên có 2 đường tròn. <b>(c) Đúng</b>.<br>
+                - Tổng bán kính = $1 + 5 = 6 \neq 5$. <b>(d) Sai</b>.
+            </div>
+        </div>
+
+        <div class="question" id="p2q2">
+            <div class="question-text">Câu 2: Gieo ngẫu nhiên hai con xúc xắc cân đối và đồng chất. Khi đó:</div>
+            <table>
+                <tr>
+                    <th>Mệnh đề</th>
+                    <th width="80">Đúng</th>
+                    <th width="80">Sai</th>
+                </tr>
+                <tr>
+                    <td><b>(a)</b> Số phần tử của không gian mẫu là 36.</td>
+                    <td><input type="radio" class="tf-radio" name="p2q2a" value="T"></td>
+                    <td><input type="radio" class="tf-radio" name="p2q2a" value="F"></td>
+                </tr>
+                <tr>
+                    <td><b>(b)</b> Xác suất để sau hai lần gieo kết quả như nhau bằng $\frac{1}{6}$</td>
+                    <td><input type="radio" class="tf-radio" name="p2q2b" value="T"></td>
+                    <td><input type="radio" class="tf-radio" name="p2q2b" value="F"></td>
+                </tr>
+                <tr>
+                    <td><b>(c)</b> Xác suất để ít nhất một lần xuất hiện mặt sáu chấm bằng $\frac{1}{3}$</td>
+                    <td><input type="radio" class="tf-radio" name="p2q2c" value="T"></td>
+                    <td><input type="radio" class="tf-radio" name="p2q2c" value="F"></td>
+                </tr>
+                <tr>
+                    <td><b>(d)</b> Xác suất để tổng số chấm trên hai mặt bằng 7 bằng $\frac{1}{6}$</td>
+                    <td><input type="radio" class="tf-radio" name="p2q2d" value="T"></td>
+                    <td><input type="radio" class="tf-radio" name="p2q2d" value="F"></td>
+                </tr>
+            </table>
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                - Không gian mẫu gieo 2 con xúc xắc: $n(\Omega) = 6 \times 6 = 36$. <b>(a) Đúng</b>.<br>
+                - Biến cố 2 lần kết quả như nhau: $A = \{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)\}$, $n(A) = 6 \Rightarrow P(A) = \frac{6}{36} = \frac{1}{6}$. <b>(b) Đúng</b>.<br>
+                - Biến cố không có mặt 6 chấm nào: gieo từ 1 đến 5, có $5 \times 5 = 25$ kết quả. Xác suất ít nhất một mặt sáu chấm là: $1 - \frac{25}{36} = \frac{11}{36} \neq \frac{1}{3}$. <b>(c) Sai</b>.<br>
+                - Biến cố tổng chấm bằng 7: $B = \{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}$, $n(B) = 6 \Rightarrow P(B) = \frac{6}{36} = \frac{1}{6}$. <b>(d) Đúng</b>.
+            </div>
+        </div>
+
+        <!-- PHẦN III -->
+        <div class="part-title">PHẦN III. Tự luận</div>
+
+        <div class="question">
+            <div class="question-text">Câu 1: Lập phương trình đường tròn $(C)$ đi qua điểm $A(-6; 2)$ và tiếp xúc với đường thẳng $4x + y - 12 = 0$ tại $B(2; 4)$.</div>
+            <input type="text" class="essay-input" id="p3q1" placeholder="Nhập đáp án (VD: (x+2)^2+(y-3)^2=17)">
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Gọi tâm đường tròn là $I(a; b)$. Vì $(C)$ tiếp xúc với $\Delta: 4x + y - 12 = 0$ tại $B(2; 4)$ nên $IB \perp \Delta$.<br>
+                Vectơ chỉ phương của $\Delta$ là $\vec{u} = (1; -4)$. $\vec{IB} = (2-a; 4-b)$.<br>
+                $\vec{IB} \cdot \vec{u} = 0 \Leftrightarrow 1(2-a) - 4(4-b) = 0 \Leftrightarrow a - 4b + 14 = 0 \Rightarrow a = 4b - 14$.<br>
+                Ta có $IA = IB = R \Rightarrow IA^2 = IB^2$<br>
+                $(-6-a)^2 + (2-b)^2 = (2-a)^2 + (4-b)^2$<br>
+                Thay $a = 4b - 14$ vào:<br>
+                $(8-4b)^2 + (2-b)^2 = (16-4b)^2 + (4-b)^2$<br>
+                Giải phương trình ta được $b = 3$, suy ra $a = -2$. Tâm $I(-2; 3)$.<br>
+                Bán kính $R^2 = IB^2 = (2+2)^2 + (4-3)^2 = 17$.<br>
+                Vậy phương trình đường tròn là: <b>$(x+2)^2 + (y-3)^2 = 17$</b>.
+            </div>
+        </div>
+
+        <div class="question">
+            <div class="question-text">Câu 2: Một cổng vòm có dạng nửa trên của một elip, chiều rộng cổng vòm là 12 m, đỉnh cao nhất của cổng vòm là 4m. Tính chiều cao của vòm tại điểm cách tâm 3m theo phương ngang.</div>
+            <div class="img-container">
+                <img src="2III.png" alt="Câu 2 Phần 3" onerror="this.style.display='none'">
+            </div>
+            <input type="text" class="essay-input" id="p3q2" placeholder="Nhập đáp án làm tròn 2 chữ số hoặc căn thức (VD: 3.46 hoặc 2\sqrt{3})">
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Chọn hệ trục tọa độ Oxy với gốc O là tâm của trục lớn nằm trên mặt đất. <br>
+                Chiều rộng cổng vòm là 12m $\Rightarrow 2a = 12 \Rightarrow a = 6$.<br>
+                Chiều cao lớn nhất là 4m $\Rightarrow b = 4$.<br>
+                Phương trình elip của cổng vòm là: $\frac{x^2}{36} + \frac{y^2}{16} = 1$ (với $y \ge 0$).<br>
+                Tại điểm cách tâm 3m theo phương ngang, ta có $x = 3$ hoặc $x = -3$.<br>
+                Thay $x = 3$ vào phương trình: $\frac{9}{36} + \frac{y^2}{16} = 1 \Leftrightarrow \frac{y^2}{16} = 1 - \frac{1}{4} = \frac{3}{4} \Rightarrow y^2 = 12$<br>
+                Do $y \ge 0$ nên $y = \sqrt{12} = 2\sqrt{3} \approx 3.46$ (m).<br>
+                Vậy chiều cao của vòm tại điểm đó là <b>$2\sqrt{3}$ m</b>.
+            </div>
+        </div>
+
+        <div class="question">
+            <div class="question-text">Câu 3: Một em bé có bộ 6 thẻ chữ, trên mỗi thẻ có ghi một chữ cái, trong đó có 3 thẻ chữ <b>T</b>, một thẻ chữ <b>N</b>, một thẻ chữ <b>H</b> và một thẻ chữ <b>P</b>. Em bé đó xếp ngẫu nhiên 6 thẻ đó thành một hàng ngang. Tính xác suất em bé xếp được thành dãy <b>TNTHPT</b>.</div>
+            <input type="text" class="essay-input" id="p3q3" placeholder="Nhập đáp án phân số (VD: 1/120)">
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Số cách xếp 6 thẻ chữ thành hàng ngang là hoán vị có lặp:<br>
+                $n(\Omega) = \frac{6!}{3! \cdot 1! \cdot 1! \cdot 1!} = \frac{720}{6} = 120$ cách.<br>
+                Có đúng 1 cách xếp tạo thành dãy chữ <b>TNTHPT</b>. Do đó số kết quả thuận lợi là $n(A) = 1$.<br>
+                Vậy xác suất để xếp được dãy TNTHPT là <b>$\frac{1}{120}$</b>.
+            </div>
+        </div>
+
+        <div class="question">
+            <div class="question-text">Câu 4: Một công ty muốn làm một đường ống dẫn dầu từ một kho $A$ ở trên bờ biển đến một vị trí $B$ trên một hòn đảo. Hòn đảo cách bờ biển 6 km. Gọi $C$ là điểm trên bờ sao cho $BC$ vuông góc với bờ biển. Khoảng cách từ $A$ đến $C$ là 9 km. Người ta đã xác định được một vị trí $D$ trên $AC$ để lắp ống dẫn theo đường gấp khúc $ADB$ có số tiền chi phí thấp nhất là 2.340.000.000 đồng. Khi đó khoảng cách $AD$ bằng bao nhiêu km, biết rằng giá để lắp đặt mỗi km đường ống trên bờ là 100.000.000 đồng và dưới nước là 260.000.000 đồng.</div>
+            <div class="img-container">
+                <img src="4III.png" alt="Câu 4 Phần 3" onerror="this.style.display='none'">
+            </div>
+            <input type="text" class="essay-input" id="p3q4" placeholder="Nhập đáp án (VD: 6.5)">
+            <div class="solution">
+                <strong>Lời giải chi tiết:</strong><br>
+                Gọi đoạn $AD = x$ (km) ($0 \le x \le 9$). Khi đó đoạn $CD = 9 - x$ (km).<br>
+                Đoạn đường ống dưới nước là $DB$. Tam giác $BCD$ vuông tại $C$, áp dụng Pytago:<br>
+                $DB = \sqrt{BC^2 + CD^2} = \sqrt{36 + (9 - x)^2}$.<br>
+                Hàm chi phí lắp đặt: $f(x) = 100x + 260\sqrt{36 + (9-x)^2}$ (triệu đồng).<br>
+                Đạo hàm: $f'(x) = 100 + 260 \cdot \frac{2(9-x)(-1)}{2\sqrt{36 + (9-x)^2}} = 100 - \frac{260(9-x)}{\sqrt{36 + (9-x)^2}}$.<br>
+                Cho $f'(x) = 0 \Leftrightarrow 100\sqrt{36 + (9-x)^2} = 260(9-x)$<br>
+                $\Leftrightarrow 5\sqrt{36 + (9-x)^2} = 13(9-x)$<br>
+                Bình phương hai vế: $25[36 + (9-x)^2] = 169(9-x)^2$<br>
+                $\Leftrightarrow 900 + 25(9-x)^2 = 169(9-x)^2 \Leftrightarrow 144(9-x)^2 = 900$<br>
+                $\Leftrightarrow (9-x)^2 = \frac{900}{144} = 6.25 \Rightarrow 9-x = 2.5 \Rightarrow x = 6.5$.<br>
+                Vậy khoảng cách $AD$ bằng <b>$6.5$ km</b>.
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">Kết thúc bài làm</button>
+    </form>
+
+    <div class="result-box" id="result-display"></div>
+
+</div>
+
+<script>
+document.getElementById('quiz-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Yêu cầu xác nhận nộp bài
+    if(!confirm("Bạn có chắc chắn muốn kết thúc bài làm?")) return;
+
+    let score = 0;
+    
+    // Barem điểm:
+    // Phần 1: 8 câu * 0.5 = 4.0đ
+    // Phần 2: 2 câu * 1.0 = 2.0đ 
+    // Phần 3: 4 câu * 1.0 = 4.0đ
+    // Tổng: 10 điểm
+
+    // ================= PHẦN I (0.5 điểm / câu) =================
+    const p1_keys = { q1: 'A', q2: 'C', q3: 'C', q4: 'B', q5: 'A', q6: 'B', q7: 'D', q8: 'B' };
+    for (let i = 1; i <= 8; i++) {
+        let selected = document.querySelector(`input[name="p1q${i}"]:checked`);
+        if (selected && selected.value === p1_keys[`q${i}`]) {
+            score += 0.5;
+        }
+    }
+
+    // ================= PHẦN II (Tối đa 1 điểm / câu) =================
+    // Sai 1 ý: 0.5đ, Sai 2 ý: 0.25đ, Sai 3 ý: 0.1đ, Sai 4 ý: 0đ
+    const p2_keys = {
+        q1: { a: 'T', b: 'T', c: 'T', d: 'F' },
+        q2: { a: 'T', b: 'T', c: 'F', d: 'T' }
+    };
+    for (let i = 1; i <= 2; i++) {
+        let correctCount = 0;
+        ['a', 'b', 'c', 'd'].forEach(sub => {
+            let selected = document.querySelector(`input[name="p2q${i}${sub}"]:checked`);
+            if (selected && selected.value === p2_keys[`q${i}`][sub]) {
+                correctCount++;
+            }
+        });
+        
+        if (correctCount === 4) score += 1.0;
+        else if (correctCount === 3) score += 0.5;
+        else if (correctCount === 2) score += 0.25;
+        else if (correctCount === 1) score += 0.1;
+    }
+
+    // ================= PHẦN III (1 điểm / câu) =================
+    // Chấm cơ bản bằng cách so sánh chuỗi (xóa khoảng trắng và in thường)
+    const p3_keys = [
+        ["(x+2)^2+(y-3)^2=17", "17=(x+2)^2+(y-3)^2"], 
+        ["2\\sqrt{3}", "3.46", "3,46"], 
+        ["1/120"], 
+        ["6.5", "6,5"] 
+    ];
+    for(let i = 1; i <= 4; i++) {
+        let inputVal = document.getElementById(`p3q${i}`).value.replace(/\s+/g, '').toLowerCase();
+        // Kiểm tra xem inputVal có chứa đáp án hay không
+        let isCorrect = p3_keys[i-1].some(key => inputVal.includes(key));
+        if (isCorrect) score += 1.0;
+    }
+
+    // Hiển thị kết quả
+    document.getElementById('result-display').innerHTML = `Điểm của bạn: ${score.toFixed(2)} / 10.00`;
+    
+    // Thêm class để hiện lời giải và bảng điểm
+    document.getElementById('quiz-form').classList.add('submitted');
+    
+    // Vô hiệu hóa nút nộp bài
+    document.getElementById('btn-submit').disabled = true;
+    document.getElementById('btn-submit').innerText = "Đã nộp bài";
+
+    // Khóa các ô input
+    const inputs = document.querySelectorAll('input');
+    inputs.forEach(input => input.disabled = true);
+
+    // Render lại công thức toán học trong phần lời giải (đảm bảo MathJax load đủ)
+    if (window.MathJax) {
+        MathJax.typesetPromise();
+    }
+    
+    // Cuộn lên phần hiển thị điểm
+    document.getElementById('result-display').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
